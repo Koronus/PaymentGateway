@@ -6,6 +6,10 @@ public class PaymentResponseDTO {
     private String message;
     private String gateway;
 
+    // Дополнительные поля для детализации ошибки
+    private String errorCode;    // Код ошибки (например: INSUFFICIENT_FUNDS)
+    private String errorDetails; // Детали ошибки
+
     // ГЕТТЕРЫ
     public String getTransactionId() {
         return transactionId;
@@ -20,6 +24,14 @@ public class PaymentResponseDTO {
         return gateway;
     }
 
+    public String getErrorCode() {
+        return errorCode;
+    }
+
+    public String getErrorDetails() {
+        return errorDetails;
+    }
+
     // СЕТТЕРЫ
     public void setTransactionId(String transactionId) {
         this.transactionId = transactionId;
@@ -32,5 +44,13 @@ public class PaymentResponseDTO {
     }
     public void setGateway(String gateway) {
         this.gateway = gateway;
+    }
+
+    public void setErrorCode(String errorCode) {
+        this.errorCode = errorCode;
+    }
+
+    public void setErrorDetails(String errorDetails) {
+        this.errorDetails = errorDetails;
     }
 }

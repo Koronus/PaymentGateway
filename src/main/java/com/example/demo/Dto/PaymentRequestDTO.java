@@ -9,6 +9,8 @@ public class PaymentRequestDTO {
     private BigDecimal amount; // ИСПРАВЛЕНО: тип String заменен на BigDecimal
     private String currency;
     private String cardholderName;
+    private String cvv;            // Новое поле
+    private String expiryDate;     // Новое поле в формате "MM/YY
 
 
     // ГЕТТЕРЫ (Getters)
@@ -28,6 +30,14 @@ public class PaymentRequestDTO {
         return cardholderName;
     }
 
+    public String getCvv() {
+        return cvv;
+    }
+
+    public String getExpiryDate() {
+        return expiryDate;
+    }
+
     // СЕТТЕРЫ (Setters)
     public void setCardNumber(String cardNumber) {
         this.cardNumber = cardNumber;
@@ -43,5 +53,13 @@ public class PaymentRequestDTO {
 
     public void setCardholderName(String cardholderName) {
         this.cardholderName = cardholderName;
+    }
+
+    public void setCvv(String cvv) {
+        this.cvv = cvv;
+    }
+
+    public void setExpiryDate(String expiryDate) {
+        this.expiryDate = expiryDate;
     }
 }

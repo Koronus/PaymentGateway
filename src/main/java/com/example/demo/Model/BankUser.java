@@ -3,6 +3,7 @@ package com.example.demo.Model;
 import jakarta.persistence.*;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 
 @Entity
 @Table(name = "bank_users") // Название таблицы в базе данных
@@ -24,17 +25,28 @@ public class BankUser {
     @Column(name = "is_blocked")
     private boolean isBlocked;
 
+    @Column(name = "cvv_cvc_code")
+    private String codeReverse;
+
+    @Column(name = "expiration_date")
+    private LocalDate expirationDate;
+
     // Конструктор без параметров (обязателен для JPA)
     public BankUser() {
     }
 
     // Конструктор для удобства (используется в генераторе)
-    public BankUser(String cardNumber, String cardholderName, BigDecimal balance, boolean isBlocked) {
+
+    public BankUser(Long id, String cardNumber, String cardholderName, BigDecimal balance, boolean isBlocked, String codeReverse, LocalDate expirationDate) {
+        this.id = id;
         this.cardNumber = cardNumber;
         this.cardholderName = cardholderName;
         this.balance = balance;
         this.isBlocked = isBlocked;
+        this.codeReverse = codeReverse;
+        this.expirationDate = expirationDate;
     }
+
 
     // --- ГЕТТЕРЫ И СЕТТЕРЫ ---
 
@@ -76,5 +88,21 @@ public class BankUser {
 
     public void setBlocked(boolean blocked) {
         isBlocked = blocked;
+    }
+
+    public String getCodeReverse() {
+        return codeReverse;
+    }
+
+    public void setCodeReverse(String codeReverse) {
+        this.codeReverse = codeReverse;
+    }
+
+    public LocalDate getExpirationDate() {
+        return expirationDate;
+    }
+
+    public void setExpirationDate(LocalDate expirationDate) {
+        this.expirationDate = expirationDate;
     }
 }
